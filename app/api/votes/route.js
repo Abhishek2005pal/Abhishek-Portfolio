@@ -6,7 +6,7 @@ import clientPromise from '../../../lib/mongodb';
 export async function GET() {
   try {
     const client = await clientPromise;
-    const db = client.db('portfolio');
+    const db = client.db('abhishek-portfolio'); // Fixed: consistent database name
     
     let votes = await db.collection('votes').findOne({ _id: 'global' });
     
@@ -19,9 +19,13 @@ export async function GET() {
       love: votes.love || 0,
       thumbsUp: votes.thumbsUp || 0
     });
- } catch {
-  return NextResponse.json({ error: 'Failed to get votes' }, { status: 500 });
-}
+  } catch (error) {
+    console.error('GET Error:', error);
+    return NextResponse.json({ 
+      error: 'Failed to get votes',
+      details: error.message 
+    }, { status: 500 });
+  }
 }
 
 // Update vote counts
@@ -29,7 +33,7 @@ export async function POST(request) {
   try {
     const { type, action, userId } = await request.json();
     const client = await clientPromise;
-    const db = client.db('portfolio');
+    const db = client.db('abhishek-portfolio'); // Fixed: consistent database name
     
     // Check if user already voted
     const existingVote = await db.collection('user_votes').findOne({ userId });
@@ -75,7 +79,11 @@ export async function POST(request) {
       userVoted: userVote ? userVote.voteType : null
     });
     
-} catch {
-  return NextResponse.json({ error: 'Failed to get votes' }, { status: 500 });
-}
+  } catch (error) {
+    console.error('POST Error:', error);
+    return NextResponse.json({ 
+      error: 'Failed to update votes',
+      details: error.message 
+    }, { status: 500 });
+  }
 }
