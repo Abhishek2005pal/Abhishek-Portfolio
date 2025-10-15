@@ -62,7 +62,20 @@ export const projects: Project[] = [
     category: "web"
   },
   {
-    id: "2",
+  id: "2",
+  title: "NovaCRM - AI Based CRM Platform",
+  image: "/crm.jpg",
+  description: "An AI-driven CRM platform to automate campaigns and boost customer engagement.",
+  longDescription: "NovaCRM is an AI-powered Customer Relationship Management (CRM) platform built using Next.js and Node.js. It enables businesses to automate marketing campaigns, segment customers intelligently, and track engagement with insightful analytics. The platform combines modern UI/UX design with AI-powered recommendations to help teams drive growth efficiently.",
+  technologies: ["Next.js", "Node.js", "Tailwind CSS", "MongoDB", "Express"],
+  liveUrl: "https://nova-crm-flame.vercel.app/",
+  githubUrl: "https://github.com/Abhishek2005pal/mini-frontend",
+  imageUrl: "https://nova-crm-flame.vercel.app/",
+  featured: true,
+  category: "web"
+},
+  {
+    id: "3",
     title: "Weather App",
      image: "/project2.png", 
     description: "Location-based weather forecast app using OpenWeather API",
@@ -73,20 +86,9 @@ export const projects: Project[] = [
     imageUrl: "https://weather-app-inky-one-53.vercel.app/",
     featured: false,
     category: "web"
-  },
-{
-  id: "3",
-  title: "DSA Tracker App",
-   image: "/project3.png", // Add this line
-  description: "A responsive app to track DSA progress efficiently.",
-  longDescription: "A frontend web application designed to help users track their Data Structures and Algorithms (DSA) practice. Built using React for UI, styled with Tailwind CSS and Bootstrap for responsiveness and modern design.",
-  technologies: ["React", "Tailwind CSS", "Bootstrap"],
-  liveUrl: "https://dsa-tracker-five-brown.vercel.app/",
-  githubUrl: "https://github.com/Abhishek2005pal/dsaTracker",
-  imageUrl: "https://dsa-tracker-five-brown.vercel.app/",
-  featured: false,
-  category: "web"
-},
+  }
+
+
 ];
 
 export const experiences: Experience[] = [
@@ -377,15 +379,16 @@ export const interactiveDemos = [
     liveUrl: "https://15-puzzlegame.vercel.app/",
     githubUrl: "https://github.com/Abhishek2005pal/15Puzzle"
   },
-  {
-    id: "social-media-app",
-    title: "Social Media Dashboard",
-    description: "Interactive social media application with user profiles and engagement features",
-    component: "SocialMediaApp",
-    category: "application" as const,
-    liveUrl: "https://abhi-social-media.vercel.app/",
-    githubUrl: "https://github.com/Abhishek2005pal/social-app"
-  }
+ {
+  id: "dsa-tracker-app",
+  title: "DSA Tracker App",
+  description: "A responsive web app to track your Data Structures and Algorithms (DSA) progress efficiently.",
+  component: "DSATrackerApp",
+  category: "application" as const,
+  liveUrl: "https://dsa-tracker-five-brown.vercel.app/",
+  githubUrl: "https://github.com/Abhishek2005pal/dsaTracker"
+}
+
 ];
 
 // Updated Navigation items with correct href values
