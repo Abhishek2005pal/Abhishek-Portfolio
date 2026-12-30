@@ -362,7 +362,7 @@ export const AboutSection = () => {
                 <div className="text-sm text-gray-300 font-medium">Years Experience</div>
               </div>
               <div className="text-center p-6 bg-gradient-to-br from-green-600/20 to-teal-600/20 rounded-2xl backdrop-blur-sm border border-green-500/20">
-                <div className="text-4xl font-bold bg-gradient-to-r from-green-400 to-teal-400 bg-clip-text text-transparent mb-2">300+</div>
+                <div className="text-4xl font-bold bg-gradient-to-r from-green-400 to-teal-400 bg-clip-text text-transparent mb-2">500+</div>
                 <div className="text-sm text-gray-300 font-medium">Problems Solved</div>
               </div>
             </motion.div>

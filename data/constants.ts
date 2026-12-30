@@ -50,9 +50,20 @@ export const socialLinks: SocialLink[] = [
 export const projects: Project[] = [
   {
     id: "1",
+    title: "Medicare",
+    image: "/medicare.jpg",
+    description: "Smart Hospital & Pharmacy Management System.",
+    technologies: ["React", "Vite", "Tailwind CSS", "Node.js", "Express", "MySQL", "JWT", "Zod"],
+    liveUrl: "https://medicare-abhishek-henna.vercel.app/",
+    githubUrl: "https://github.com/Abhishek2005pal/MediCare-Abhishek",
+    featured: true,
+    category: "web"
+  },
+  {
+    id: "2",
     title: "A11yChecker",
     description: "Web accessibility scanning tool using Pa11y",
-     image: "/project1.png", // Add this line
+    image: "/project1.png",
     longDescription: "A full-stack accessibility auditing platform built with Next.js and Node.js. It allows users to scan websites for accessibility issues using Pa11y, displays issue summaries and scores, and supports both authenticated and guest access with a clean, responsive UI.",
     technologies: ["Next.js", "Node.js", "MongoDB", "Pa11y", "Tailwind CSS"],
     liveUrl: "https://a11ycheck.vercel.app/",
@@ -62,33 +73,29 @@ export const projects: Project[] = [
     category: "web"
   },
   {
-  id: "2",
-  title: "NovaCRM - AI Based CRM Platform",
-  image: "/crm.jpg",
-  description: "An AI-driven CRM platform to automate campaigns and boost customer engagement.",
-  longDescription: "NovaCRM is an AI-powered Customer Relationship Management (CRM) platform built using Next.js and Node.js. It enables businesses to automate marketing campaigns, segment customers intelligently, and track engagement with insightful analytics. The platform combines modern UI/UX design with AI-powered recommendations to help teams drive growth efficiently.",
-  technologies: ["Next.js", "Node.js", "Tailwind CSS", "MongoDB", "Express"],
-  liveUrl: "https://nova-crm-flame.vercel.app/",
-  githubUrl: "https://github.com/Abhishek2005pal/mini-frontend",
-  imageUrl: "https://nova-crm-flame.vercel.app/",
-  featured: true,
-  category: "web"
-},
-  {
     id: "3",
-    title: "Weather App",
-     image: "/project2.png", 
-    description: "Location-based weather forecast app using OpenWeather API",
-    longDescription: "A responsive weather application built with HTML, CSS, and JavaScript. It fetches real-time weather data based on the user's location using the OpenWeather API and displays temperature, humidity, wind speed, and conditions with a clean and minimal UI.",
-    technologies: ["HTML", "CSS", "JavaScript", "OpenWeather API"],
-    liveUrl: "https://weather-app-inky-one-53.vercel.app/",
-    githubUrl: "https://github.com/Abhishek2005pal/weather-app",
-    imageUrl: "https://weather-app-inky-one-53.vercel.app/",
+    title: "NovaCRM - AI Based CRM Platform",
+    image: "/crm.jpg",
+    description: "An AI-driven CRM platform to automate campaigns and boost customer engagement.",
+    longDescription: "NovaCRM is an AI-powered Customer Relationship Management (CRM) platform built using Next.js and Node.js. It enables businesses to automate marketing campaigns, segment customers intelligently, and track engagement with insightful analytics. The platform combines modern UI/UX design with AI-powered recommendations to help teams drive growth efficiently.",
+    technologies: ["Next.js", "Node.js", "Tailwind CSS", "MongoDB", "Express"],
+    liveUrl: "https://nova-crm-flame.vercel.app/",
+    githubUrl: "https://github.com/Abhishek2005pal/mini-frontend",
+    imageUrl: "https://nova-crm-flame.vercel.app/",
+    featured: true,
+    category: "web"
+  },
+  {
+    id: "4",
+    title: "Gymkhana IIIT Kalyani",
+    image: "/gymkhana.webp",
+    description: "A web platform for the Gymkhana at IIIT Kalyani.",
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "MongoDB", "Mongoose", "NextAuth", "Zod"],
+    liveUrl: "https://gymkhana-iiit-kalyani.vercel.app/",
+    githubUrl: "https://github.com/Abhishek2005pal/Gymkhana_IIIT-Kalyani",
     featured: false,
     category: "web"
   }
-
-
 ];
 
 export const experiences: Experience[] = [
@@ -387,6 +394,42 @@ export const interactiveDemos = [
   category: "application" as const,
   liveUrl: "https://dsa-tracker-five-brown.vercel.app/",
   githubUrl: "https://github.com/Abhishek2005pal/dsaTracker"
+},
+  {
+    id: "weather-app",
+    title: "Weather App",
+    description: "A location-based weather forecast app using the OpenWeather API.",
+    component: "WeatherApp",
+    category: "application" as const,
+    liveUrl: "https://weather-app-inky-one-53.vercel.app/",
+    githubUrl: "https://github.com/Abhishek2005pal/weather-app"
+  },
+  {
+    id: "crystal-people",
+    title: "Crystal People",
+    description: "A people-operations app for employee check-ins, reflection, and manager workflows.",
+    component: "CrystalPeople",
+    category: "application" as const,
+    liveUrl: "https://crystal-people-lite-five.vercel.app/login",
+    githubUrl: "https://github.com/Abhishek2005pal/crystal-people-lite"
+  },
+  {
+    id: "product-search-engine",
+    title: "Product Search Engine",
+    description: "Upload a product image to discover similar items with AI-powered visual search.",
+    component: "ProductSearchEngine",
+    category: "application" as const,
+    liveUrl: "https://product-search-engine-seven.vercel.app/",
+    githubUrl: "https://github.com/Abhishek2005pal/Product-search-engine"
+  },
+  {
+    id: "cantill-app",
+    title: "Cantill",
+    description: "A procurement platform for managing requests, policies, contracts, and audits.",
+    component: "CantillApp",
+    category: "application" as const,
+    liveUrl: "https://cantill-app.vercel.app/",
+    githubUrl: "https://github.com/Abhishek2005pal/Cantill-app"
 }
 
 ];

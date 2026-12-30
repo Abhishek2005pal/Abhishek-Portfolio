@@ -49,7 +49,7 @@ export const ProjectsSection = () => {
 
   return (
     <section id="projects" className="min-h-screen bg-white dark:bg-gray-950 py-20">
-      <div className="max-w-6xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
@@ -70,7 +70,7 @@ export const ProjectsSection = () => {
           variants={containerVariants}
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
-          className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+          className="grid md:grid-cols-2 xl:grid-cols-4 gap-6"
         >
           {projects.map((project, index) => (
             <motion.div
