@@ -127,46 +127,43 @@ export const ContactSection = () => {
       icon: FaEnvelope,
       label: 'Email',
       value: personalInfo.email,
-      href: `mailto:${personalInfo.email}`,
-      color: 'text-red-500'
+      href: `mailto:${personalInfo.email}`
     },
     {
       icon: FaPhone,
       label: 'Phone',
       value: personalInfo.phone,
-      href: `tel:${personalInfo.phone}`,
-      color: 'text-green-500'
+      href: `tel:${personalInfo.phone}`
     },
     {
       icon: FaMapMarkerAlt,
       label: 'Location',
       value: personalInfo.location,
-      href: '#',
-      color: 'text-blue-500'
+      href: undefined
     }
   ];
 
   if (isSubmitted) {
     return (
-      <section id="contact" className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-black p-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="contact" className="ambient-background relative grid min-h-[65vh] place-items-center overflow-hidden bg-slate-950 px-4 py-20 sm:px-6">
+        <div className="relative mx-auto w-full max-w-3xl">
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="text-center max-w-2xl mx-auto"
+            className="mx-auto max-w-2xl rounded-3xl border border-emerald-300/15 bg-slate-900/80 p-8 text-center shadow-2xl shadow-black/20 sm:p-12"
           >
-            <div className="bg-green-100 dark:bg-green-900/20 rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-6">
-              <FaCheckCircle className="w-12 h-12 text-green-500" />
+            <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl border border-emerald-300/20 bg-emerald-300/10">
+              <FaCheckCircle className="h-8 w-8 text-emerald-300" />
             </div>
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+            <h2 className="mb-4 text-3xl font-bold text-white">
               Message Sent Successfully!
             </h2>
-            <p className="text-gray-600 dark:text-gray-300 mb-8">
+            <p className="mb-8 leading-7 text-slate-400">
               Thank you for reaching out. I&apos;ll get back to you as soon as possible.
             </p>
             <button
               onClick={() => setIsSubmitted(false)}
-              className="px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white rounded-lg transition-colors duration-300"
+              className="rounded-xl bg-cyan-300 px-6 py-3 font-semibold text-slate-950 transition-colors hover:bg-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200"
             >
               Send Another Message
             </button>
@@ -177,19 +174,22 @@ export const ContactSection = () => {
   }
 
   return (
-    <section id="contact" className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-black p-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="contact" className="ambient-background relative overflow-hidden bg-slate-950 px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
+      <div className="relative mx-auto max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="mb-12 text-center lg:mb-14"
         >
-          <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white mb-4">
-            Let&apos;s <span className="text-primary-600 dark:text-primary-400">Connect</span>
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-cyan-300">
+            Get in touch
+          </p>
+          <h2 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
+            Let&apos;s <span className="text-cyan-300">Connect</span>
           </h2>
-          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-            Have a project in mind or just want to chat? I&apos;d love to hear from you!
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-400 sm:text-lg">
+            Have an opportunity, a project idea, or a question? I&apos;d be glad to hear from you.
           </p>
         </motion.div>
 
@@ -198,47 +198,63 @@ export const ContactSection = () => {
           variants={containerVariants}
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
-          className="grid lg:grid-cols-2 gap-12"
+          className="grid items-start gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10"
         >
           {/* Contact Information */}
-          <motion.div variants={itemVariants} transition={itemTransition} className="space-y-8">
+          <motion.div variants={itemVariants} transition={itemTransition} className="space-y-6">
             <div>
-              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
-                Get in Touch
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-300/[0.06] px-3 py-1.5 text-xs font-medium text-emerald-200">
+                <span className="h-2 w-2 rounded-full bg-emerald-300" />
+                Open to software engineering opportunities
+              </div>
+              <h3 className="text-2xl font-bold text-white">
+                Let&apos;s build something meaningful.
               </h3>
-              <p className="text-gray-600 dark:text-gray-300 leading-relaxed mb-8">
-                I&apos;m always open to discussing new opportunities, interesting projects, 
-                or just having a friendly chat about technology and development.
+              <p className="mt-3 leading-7 text-slate-400">
+                I&apos;m open to discussing software engineering roles, interesting projects, or ideas around technology.
               </p>
             </div>
 
             {/* Contact Info */}
-            <div className="space-y-4">
-              {contactInfo.map((info, index) => (
-                <motion.a
-                  key={index}
-                  href={info.href}
+            <div className="space-y-3">
+              {contactInfo.map((info) => (
+                <motion.div
+                  key={info.label}
                   variants={itemVariants}
                   transition={itemTransition}
-                  className="flex items-center p-4 bg-gray-50 dark:bg-gray-900 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-300 group"
                 >
-                  <div className={`flex-shrink-0 w-12 h-12 ${info.color} bg-opacity-10 rounded-lg flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300`}>
-                    <info.icon className={`w-6 h-6 ${info.color}`} />
-                  </div>
-                  <div>
-                    <div className="text-sm text-gray-500 dark:text-gray-400">{info.label}</div>
-                    <div className="font-medium text-gray-900 dark:text-white">{info.value}</div>
-                  </div>
-                </motion.a>
+                  {(() => {
+                    const content = (
+                      <>
+                        <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl border border-cyan-300/15 bg-cyan-300/[0.07]">
+                          <info.icon aria-hidden="true" className="h-5 w-5 text-cyan-300" />
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block text-xs font-medium uppercase tracking-wide text-slate-500">{info.label}</span>
+                          <span className="mt-1 block break-words text-sm font-medium text-slate-200">{info.value}</span>
+                        </span>
+                      </>
+                    );
+                    const cardClassName = "flex items-center gap-4 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 transition-colors hover:border-cyan-300/25 hover:bg-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300";
+
+                    return info.href ? (
+                      <a href={info.href} className={cardClassName}>
+                        {content}
+                      </a>
+                    ) : (
+                      <div className={cardClassName}>{content}</div>
+                    );
+                  })()}
+                </motion.div>
               ))}
             </div>
 
             {/* Social Links */}
-            <motion.div variants={itemVariants} transition={itemTransition} className="pt-8 border-t border-gray-200 dark:border-gray-700">
-              <h4 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-                Follow Me
+            <motion.div variants={itemVariants} transition={itemTransition} className="border-t border-slate-800 pt-5">
+              <h4 className="mb-3 text-sm font-semibold text-white">
+                Find me online
               </h4>
-              <div className="flex space-x-4">
+              <div className="flex flex-wrap gap-3">
                 {socialLinks.map((social, index) => {
                   const IconComponent = getSocialIcon(social.name);
                   return (
@@ -247,11 +263,12 @@ export const ContactSection = () => {
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-12 h-12 rounded-lg bg-gray-100 dark:bg-gray-700 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-600 transition-all duration-300 hover:scale-110 group"
+                      aria-label={`Visit ${social.name} profile`}
+                      className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-700 bg-slate-900 text-slate-400 transition-colors hover:border-cyan-300/30 hover:bg-cyan-300/10 hover:text-cyan-200"
                       title={social.name}
                     >
                       <IconComponent 
-                        className="w-5 h-5 text-gray-600 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white transition-colors duration-300" 
+                        className="h-4 w-4"
                       />
                     </a>
                   );
@@ -262,20 +279,21 @@ export const ContactSection = () => {
 
           {/* Contact Form */}
           <motion.div variants={itemVariants} transition={itemTransition}>
-            <form onSubmit={handleSubmit} className="bg-gray-50 dark:bg-gray-900 p-8 rounded-xl shadow-lg">
-              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
+            <form onSubmit={handleSubmit} className="rounded-3xl border border-slate-800 bg-slate-900/80 p-6 shadow-2xl shadow-black/20 sm:p-8">
+              <h3 className="mb-2 text-2xl font-bold text-white">
                 Send Message
               </h3>
+              <p className="mb-6 text-sm text-slate-400">I&apos;ll get back to you as soon as I can.</p>
 
               {error && (
-                <div className="mb-4 p-4 bg-red-100 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg">
-                  <p className="text-red-600 dark:text-red-400 text-sm">{error}</p>
+                <div role="alert" className="mb-4 rounded-xl border border-red-400/20 bg-red-400/10 p-4">
+                  <p className="text-sm text-red-200">{error}</p>
                 </div>
               )}
 
-              <div className="space-y-6">
+              <div className="space-y-5">
                 <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  <label htmlFor="name" className="mb-2 block text-sm font-medium text-slate-300">
                     Full Name
                   </label>
                   <input
@@ -284,14 +302,14 @@ export const ContactSection = () => {
                     name="name"
                     value={formData.name}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 transition-all duration-300"
+                    className="w-full rounded-xl border border-slate-700 bg-slate-950/70 px-4 py-3 text-white placeholder:text-slate-500 transition-colors focus:border-cyan-300/60 focus:outline-none focus:ring-2 focus:ring-cyan-300/15"
                     placeholder="Your full name"
                     required
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  <label htmlFor="email" className="mb-2 block text-sm font-medium text-slate-300">
                     Email Address
                   </label>
                   <input
@@ -300,14 +318,14 @@ export const ContactSection = () => {
                     name="email"
                     value={formData.email}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 transition-all duration-300"
+                    className="w-full rounded-xl border border-slate-700 bg-slate-950/70 px-4 py-3 text-white placeholder:text-slate-500 transition-colors focus:border-cyan-300/60 focus:outline-none focus:ring-2 focus:ring-cyan-300/15"
                     placeholder="your.email@example.com"
                     required
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  <label htmlFor="message" className="mb-2 block text-sm font-medium text-slate-300">
                     Message
                   </label>
                   <textarea
@@ -315,8 +333,8 @@ export const ContactSection = () => {
                     name="message"
                     value={formData.message}
                     onChange={handleInputChange}
-                    rows={6}
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 transition-all duration-300 resize-none"
+                    rows={5}
+                    className="w-full resize-y rounded-xl border border-slate-700 bg-slate-950/70 px-4 py-3 text-white placeholder:text-slate-500 transition-colors focus:border-cyan-300/60 focus:outline-none focus:ring-2 focus:ring-cyan-300/15"
                     placeholder="Tell me about your project or just say hello..."
                     required
                   />
@@ -325,11 +343,11 @@ export const ContactSection = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className={`w-full flex items-center justify-center px-6 py-3 rounded-lg font-medium transition-all duration-300 transform hover:scale-[1.02] ${
+                  className={`flex w-full items-center justify-center rounded-xl px-6 py-3.5 font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200 ${
                     isSubmitting
-                      ? 'bg-gray-400 cursor-not-allowed'
-                      : 'bg-primary-600 hover:bg-primary-700 shadow-lg hover:shadow-xl'
-                  } text-white`}
+                      ? 'cursor-not-allowed bg-slate-700 text-slate-400'
+                      : 'bg-cyan-300 text-slate-950 hover:bg-cyan-200'
+                  }`}
                 >
                   {isSubmitting ? (
                     <>

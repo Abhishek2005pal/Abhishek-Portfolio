@@ -22,6 +22,41 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Slow, low-contrast ambient light behind section content. */
+.ambient-background {
+  position: relative;
+  isolation: isolate;
+}
+
+.ambient-background::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse at 12% 20%, rgba(34, 211, 238, 0.07), transparent 38%),
+    radial-gradient(ellipse at 84% 78%, rgba(59, 130, 246, 0.055), transparent 42%);
+  background-size: 160% 160%, 160% 160%;
+  background-position: 0% 45%, 100% 55%;
+  animation: ambient-background-drift 28s ease-in-out infinite alternate;
+}
+
+@keyframes ambient-background-drift {
+  from {
+    background-position: 0% 45%, 100% 55%;
+  }
+  to {
+    background-position: 100% 55%, 0% 45%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-background::before {
+    animation: none;
+  }
+}
+
 /* Custom animations */
 @keyframes gradient {
   0%, 100% {

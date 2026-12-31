@@ -61,20 +61,7 @@ export const ExperienceSection = () => {
   };
 
   return (
-    <section id="experience" className="relative py-20 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 overflow-hidden">
-      {/* Background Elements */}
-      <div className="absolute inset-0">
-        <div className="absolute top-20 left-20 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-20 right-20 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
-      </div>
-
-      {/* Grid Pattern Overlay */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute inset-0" style={{
-          backgroundImage: `radial-gradient(circle at 1px 1px, rgba(255,255,255,0.3) 1px, transparent 0)`,
-          backgroundSize: '50px 50px'
-        }}></div>
-      </div>
+    <section id="experience" className="ambient-background relative overflow-hidden bg-slate-950 py-20">
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -85,7 +72,7 @@ export const ExperienceSection = () => {
         >
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6">
             My{' '}
-            <span className="bg-gradient-to-r from-blue-400 via-purple-500 to-cyan-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-cyan-300 to-sky-400 bg-clip-text text-transparent">
               Experience
             </span>
           </h2>
@@ -103,7 +90,7 @@ export const ExperienceSection = () => {
             experiences.length === 1 
               ? 'grid-cols-1 max-w-md mx-auto'
               : experiences.length === 2 
-                ? 'grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto'
+                ? 'grid-cols-1 md:grid-cols-2 max-w-7xl mx-auto'
                 : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
           }`}
         >
@@ -149,11 +136,15 @@ export const ExperienceSection = () => {
                   </div>
                 </div>
 
-                {/* Key Achievement */}
                 <div className="mb-6">
-                  <p className="text-gray-300 text-sm leading-relaxed line-clamp-3">
-                    {experience.description[0]}
-                  </p>
+                  <ul className="space-y-2 text-sm leading-relaxed text-gray-300">
+                    {experience.description.map((item, itemIndex) => (
+                      <li key={itemIndex} className="flex gap-2">
+                        <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-cyan-300" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
                 {/* Top Technologies */}
@@ -188,7 +179,7 @@ export const ExperienceSection = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           transition={{ duration: 0.6, delay: 0.8 }}
-          className="text-center mt-16"
+          className="mt-16 text-center"
         >
           <div className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-600/20 to-purple-600/20 backdrop-blur-sm border border-blue-500/30 rounded-full">
             <FaCode className="w-4 h-4 mr-3 text-blue-400" />
@@ -196,16 +187,6 @@ export const ExperienceSection = () => {
           </div>
         </motion.div>
       </div>
-
-      {/* Custom CSS for line clamp */}
-      <style jsx>{`
-        .line-clamp-3 {
-          display: -webkit-box;
-          -webkit-line-clamp: 3;
-          -webkit-box-orient: vertical;
-          overflow: hidden;
-        }
-      `}</style>
     </section>
   );
 };

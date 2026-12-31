@@ -2,14 +2,14 @@ import { CodingPlatforms, EducationItem, Experience, Journey, Project, Skill, So
 
 export const personalInfo = {
   name: "Abhishek Pal",
-  tagline: "Full Stack Developer & Problem Solver",
+  tagline: "Software Developer | Computer Science Graduate",
   email: "abhishek2005pal28@gmail.com",
   phone: "9336789252",
   location: "Ghazipur UP, India",
-  resumeUrl: "/Abhishek_Resume_updated.pdf",
-  profileImage: "/Abhishek_pal.jpg",
-  bio: "Computer Science undergraduate at IIIT Kalyani with a strong foundation in full-stack web development, competitive programming, and open-source contributions. Passionate about building scalable applications and solving real-world problems through technology.",
-  education: "Bachelor of Technology in Computer Science, IIIT Kalyani (2022 -26)",
+  resumeUrl: "/Abhishek_resume-swe.pdf",
+  profileImage: "/ap-photo-3.jpg",
+  bio: "I build scalable, efficient, and user-friendly applications, solving real-world problems with technology, clean code, and thoughtful engineering.",
+  education: "B.Tech in Computer Science and Engineering, IIIT Kalyani | 2022–2026",
   interests: ["Full Stack Web Development", "Problem Solving","Competitive Programming","Machine Learning"]
 };
 
@@ -100,33 +100,32 @@ export const projects: Project[] = [
 
 export const experiences: Experience[] = [
   {
-    id: "1",
-    role: "Frontend Developer Intern",
-    company: "Mensa Brands Pvt. Ltd.",
-    duration: "June 2024",
-    location: "Gurugram, India",
+    id: "editorji",
+    role: "Software Developer Intern",
+    company: "Editorji Technologies (RPSG Group)",
+    duration: "June 2025 – July 2025",
+    location: "New Delhi, India",
     description: [
-      "Contributed to UI development for high-traffic e-commerce platforms",
-      "Built reusable React components with consistent design patterns",
-      "Integrated REST APIs to fetch and display dynamic product data",
-      "Worked closely with senior developers to improve site performance"
+      "Developed production web applications with Next.js, Node.js, and Tailwind CSS; improved Lighthouse scores from 70+ to 90+.",
+      "Built RESTful APIs with Express.js, including input validation, error handling, rate limiting, and asynchronous middleware.",
+      "Implemented JWT authentication, session management, and role-based access control across protected routes.",
+      "Improved Core Web Vitals and SEO through lazy loading and CDN caching; collaborated through code reviews and Git workflows."
     ],
-    technologies: ["React", "Bootstrap","Tailwind CSS","TypeScript"],
+    technologies: ["Next.js", "Node.js", "Express.js", "Tailwind CSS", "JWT"],
     type: "internship"
   },
   {
-    id: "2",
+    id: "mensa",
     role: "Web Developer Intern",
-    company: "RPSG Group: Editorji",
-    duration: "Jun 2025 - Jul 2025",
-    location: "Sultanpur, Delhi, India",
+    company: "Mensa Brands",
+    duration: "May 2024 – June 2024",
+    location: "Gurugram, India",
     description: [
-      "Worked on the frontend of a live web application",
-      "Fixed UI issues and improved design consistency and responsiveness",
-      "Collaborated with the team to implement new features and pages",
-      "Learned API integration and deployment workflows in a team setting"
+      "Built reusable React UI components with TypeScript, JavaScript, Bootstrap, and Tailwind CSS for production e-commerce applications.",
+      "Implemented state management with Redux and Context API, improving responsiveness and resolving UI integration issues.",
+      "Integrated authenticated REST APIs and worked with MongoDB and MySQL in an Agile development workflow."
     ],
-    technologies: ["Next.js", "Tailwind CSS", "Node.js", "Postman"],
+    technologies: ["React", "TypeScript", "JavaScript", "Bootstrap", "Tailwind CSS"],
     type: "internship"
   }
 ];
@@ -137,6 +136,7 @@ export const skills: Skill[] = [
   { name: "C", level: 85, category: "programming", icon: "FileCode" },
   { name: "C++", level: 85, category: "programming", icon: "Terminal" },
   { name: "Python", level: 82, category: "programming", icon: "Terminal" },
+  { name: "Java", level: 1, category: "programming", icon: "Coffee" },
   { name: "DSA", level: 85, category: "programming", icon: "Cpu" },
 
   // Frontend
@@ -151,6 +151,7 @@ export const skills: Skill[] = [
   // Backend
   { name: "Node.js", level: 75, category: "backend", icon: "Server" },
   { name: "Express.js", level: 70, category: "backend", icon: "Zap" },
+  { name: "Spring Boot", level: 1, category: "backend", icon: "Server" },
   { name: "REST APIs", level: 65, category: "backend", icon: "Globe" },
   
   // Database
@@ -253,10 +254,10 @@ export const educationJourney: EducationItem[] = [
     id: 3,
     level: "Bachelor's Degree",
     board: "IIIT Kalyani",
-    percentage: "Pursuing",
-    year: "2022-2026",
+    percentage: "Graduated",
+    year: "2022–2026",
     phase: "Professional Development",
-    description: "Currently pursuing undergraduate studies at Indian Institute of Information Technology, Kalyani. Focusing on computer science and information technology with hands-on projects and industry exposure.",
+    description: "Graduated with a Bachelor of Technology in Computer Science from the Indian Institute of Information Technology, Kalyani, building a strong foundation in software engineering through coursework, projects, and industry experience.",
     color: "#8B5CF6",
     subjects: ["Data Structures", "Algorithms", "Web Development", "Database Systems", "Software Engineering"],
     institution: "Indian Institute of Information Technology",
@@ -286,7 +287,7 @@ export const journey: Journey[] = [
     id: "3",
     title: "Started Computer Science Journey",
     date: "2022",
-    description: "Began undergraduate studies at IIIT Kalyani, focusing on computer science and technology",
+    description: "Began a Bachelor of Technology in Computer Science at IIIT Kalyani, focusing on software development and problem-solving.",
     icon: "🎓",
     milestone: true
   },
@@ -320,7 +321,7 @@ export const codingPlatforms: CodingPlatforms[] = [
   {
     platform: "LeetCode",
     stats: {
-      problemsSolved: 300,
+      problemsSolved: 500,
       streak: 45,
       rank: "Knight",
       contests: 15,

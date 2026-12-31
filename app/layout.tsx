@@ -3,20 +3,20 @@ import { ThemeProvider } from '../components/providers/ThemeProvider';
 import '../styles/globals.css';
 
 export const metadata: Metadata = {
-  title: 'Your Name - Full Stack Developer',
-  description: 'Portfolio of a full-stack developer specializing in React, Next.js, and modern web technologies',
-  keywords: 'developer, full-stack, web development, react, next.js, portfolio',
-  authors: [{ name: 'Your Name' }],
+  title: 'Abhishek Pal | Software Developer',
+  description: 'Portfolio of Abhishek Pal, a Computer Science graduate from IIIT Kalyani building full-stack web applications.',
+  keywords: ['Abhishek Pal', 'full-stack developer', 'React', 'Next.js', 'web development', 'portfolio'],
+  authors: [{ name: 'Abhishek Pal' }],
   openGraph: {
-    title: 'Your Name - Full Stack Developer',
-    description: 'Portfolio of a full-stack developer specializing in React, Next.js, and modern web technologies',
+    title: 'Abhishek Pal | Software Developer',
+    description: 'Computer Science graduate from IIIT Kalyani building full-stack web applications.',
     type: 'website',
-    siteName: 'Your Name',
+    siteName: 'Abhishek Pal Portfolio',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Your Name - Full Stack Developer',
-    description: 'Portfolio of a full-stack developer specializing in React, Next.js, and modern web technologies',
+    title: 'Abhishek Pal | Software Developer',
+    description: 'Computer Science graduate from IIIT Kalyani building full-stack web applications.',
   },
   icons: {
     icon: '/favicon.ico',

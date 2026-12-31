@@ -1,170 +1,105 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 import { FaDownload, FaEnvelope, FaEye } from 'react-icons/fa';
 import { personalInfo } from '../../data/constants';
-import { ParticleBackground } from '../ui/ParticleBackground';
 
 export const HeroSection = () => {
   const handleDownloadResume = () => {
-    // Simple direct download - just open the URL in a new tab
-    window.open(personalInfo.resumeUrl, '_blank');
+    window.open(personalInfo.resumeUrl, '_blank', 'noopener,noreferrer');
   };
 
-  const handleViewProjects = () => {
-    const element = document.querySelector('#projects');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const handleContactMe = () => {
-    const element = document.querySelector('#contact');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+  const scrollTo = (id: string) => {
+    document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-      {/* Particle Background */}
-      <ParticleBackground />
-      
-      {/* Enhanced Gradient Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-gray-950 via-blue-900 to-purple-900 -z-20" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent -z-19" />
-      
-      {/* Animated Gradient Overlay */}
-      <div className="absolute inset-0 opacity-30 -z-10">
-        <div className="absolute top-20 left-20 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-20 right-20 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-cyan-500/10 rounded-full blur-3xl animate-pulse delay-500"></div>
-      </div>
+    <section
+      id="hero"
+      className="ambient-background relative flex min-h-screen items-center overflow-hidden bg-slate-950 px-4 pb-16 pt-28 sm:px-6 lg:px-8"
+    >
+      <div className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_72%,rgba(2,6,23,0.9))]" />
 
-      {/* Grid Pattern Overlay */}
-      <div className="absolute inset-0 opacity-10 -z-18">
-        <div className="absolute inset-0" style={{
-          backgroundImage: `radial-gradient(circle at 1px 1px, rgba(255,255,255,0.3) 1px, transparent 0)`,
-          backgroundSize: '80px 80px'
-        }}></div>
-      </div>
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="max-w-5xl mx-auto"
+          transition={{ duration: 0.65, ease: 'easeOut' }}
+          className="text-center lg:text-left"
         >
-          {/* Main Title */}
-          <motion.h1 
-            className="text-5xl sm:text-7xl lg:text-8xl font-bold mb-8 leading-tight"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            <span className="text-white">Hi, I&apos;m </span>
+          <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/5 px-4 py-2 text-sm font-medium text-cyan-200">
+            <span className="h-2 w-2 rounded-full bg-cyan-300" />
+            Computer Science Graduate · IIIT Kalyani
+          </p>
 
-            <br />
-            <span className="bg-gradient-to-r from-blue-400 via-purple-500 to-cyan-400 bg-clip-text text-transparent animate-pulse">
+          <p className="text-2xl font-medium tracking-tight text-white sm:text-3xl">Hi, I&apos;m</p>
+          <h1 className="mt-1 text-5xl font-bold leading-tight tracking-tight sm:text-6xl lg:text-7xl">
+            <span className="bg-gradient-to-r from-cyan-300 to-sky-400 bg-clip-text text-transparent">
               {personalInfo.name}
             </span>
-          </motion.h1>
+          </h1>
 
-          {/* Tagline */}
-          <motion.div
-            className="relative mb-8"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-          >
-            <p className="text-2xl sm:text-3xl lg:text-4xl text-gray-200 font-light leading-relaxed">
-              {personalInfo.tagline}
-            </p>
-            <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full"></div>
-          </motion.div>
-
-          {/* Description */}
-          <motion.p 
-            className="text-lg sm:text-xl text-gray-300 mb-12 max-w-3xl mx-auto leading-relaxed"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-          >
+          <p className="mt-6 text-2xl font-medium text-slate-200 sm:text-3xl">
+            {personalInfo.tagline}
+          </p>
+          <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-slate-400 sm:text-lg lg:mx-0">
             {personalInfo.bio}
-          </motion.p>
+          </p>
 
-          {/* Enhanced Action Buttons */}
-          <motion.div 
-            className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-16"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
-          >
-            {/* Primary Download Button */}
-            <motion.button
+          <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
+            <button
+              onClick={() => scrollTo('#projects')}
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-cyan-300 px-6 py-3.5 font-semibold text-slate-950 transition hover:bg-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200"
+            >
+              <FaEye aria-hidden="true" />
+              View projects
+            </button>
+            <button
+              onClick={() => scrollTo('#contact')}
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900/70 px-6 py-3.5 font-semibold text-slate-100 transition hover:border-cyan-300/50 hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200"
+            >
+              <FaEnvelope aria-hidden="true" />
+              Get in touch
+            </button>
+            <button
               onClick={handleDownloadResume}
-              className="group relative inline-flex items-center px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-2xl shadow-2xl shadow-blue-500/25 hover:shadow-blue-500/40 transform hover:-translate-y-2 transition-all duration-300 overflow-hidden min-w-[200px]"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+              className="inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 font-medium text-slate-400 transition hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200"
             >
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-400 to-purple-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-              <FaDownload className="mr-3 group-hover:animate-bounce relative z-10" />
-              <span className="relative z-10">Download Resume</span>
-              <div className="absolute top-0 left-0 w-full h-full bg-white/20 transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
-            </motion.button>
-
-            {/* Secondary View Projects Button */}
-            <motion.button
-              onClick={handleViewProjects}
-              className="group relative inline-flex items-center px-8 py-4 bg-transparent border-2 border-blue-400/60 text-blue-300 font-semibold rounded-2xl backdrop-blur-sm hover:bg-blue-500/20 hover:border-blue-300 transform hover:-translate-y-2 transition-all duration-300 min-w-[200px]"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <FaEye className="mr-3 group-hover:scale-110 transition-transform duration-300" />
-              <span>View Projects</span>
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-purple-500/10 opacity-0 group-hover:opacity-100 rounded-2xl transition-opacity duration-300"></div>
-            </motion.button>
-
-            {/* Tertiary Contact Button */}
-            <motion.button
-              onClick={handleContactMe}
-              className="group relative inline-flex items-center px-8 py-4 bg-gray-800/50 text-gray-200 font-semibold rounded-2xl backdrop-blur-sm border border-gray-600/30 hover:bg-gray-700/60 hover:border-gray-500/50 transform hover:-translate-y-2 transition-all duration-300 min-w-[200px]"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <FaEnvelope className="mr-3 group-hover:rotate-12 transition-transform duration-300" />
-              <span>Contact Me</span>
-              <div className="absolute top-1 left-1 right-1 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
-            </motion.button>
-          </motion.div>
-
-
+              <FaDownload aria-hidden="true" />
+              Resume
+            </button>
+          </div>
         </motion.div>
 
-       
+        <motion.div
+          initial={{ opacity: 0, scale: 0.97 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.75, delay: 0.15, ease: 'easeOut' }}
+          className="relative mx-auto w-full max-w-[25rem]"
+        >
+          <div className="absolute -inset-3 rotate-2 rounded-[2rem] border border-cyan-300/20 bg-cyan-300/[0.03]" />
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-white/10 bg-slate-900 shadow-2xl shadow-cyan-950/40 ring-1 ring-black/30">
+            <Image
+              src="/ap-photo-2.jpg"
+              alt={`${personalInfo.name}, full-stack developer`}
+              fill
+              priority
+              sizes="(max-width: 1024px) 80vw, 400px"
+              className="object-cover object-[center_32%] transition-transform duration-700 hover:scale-[1.03]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-slate-950/5" />
+            <div className="absolute inset-x-0 bottom-0 p-6">
+              <p className="text-sm font-medium text-cyan-200">Software development</p>
+              <p className="mt-1 text-xl font-semibold text-white">Thoughtful ideas, built for the web.</p>
+            </div>
+          </div>
+          <div className="absolute -bottom-5 -left-5 hidden rounded-2xl border border-white/10 bg-slate-900/95 px-5 py-4 shadow-xl sm:block">
+            <p className="text-xs uppercase tracking-[0.16em] text-slate-500">Core technologies</p>
+            <p className="mt-1 font-medium text-slate-100">React · Next.js · Node.js</p>
+          </div>
+        </motion.div>
       </div>
-
-      {/* Additional Custom Animations */}
-      <style jsx>{`
-        @keyframes gradient-shift {
-          0%, 100% { transform: rotate(0deg) scale(1); }
-          50% { transform: rotate(180deg) scale(1.1); }
-        }
-        
-        .animate-gradient-shift {
-          animation: gradient-shift 20s ease-in-out infinite;
-        }
-        
-        @keyframes float-slow {
-          0%, 100% { transform: translateY(0px) rotate(0deg); }
-          50% { transform: translateY(-20px) rotate(5deg); }
-        }
-        
-        .animate-float-slow {
-          animation: float-slow 6s ease-in-out infinite;
-        }
-      `}</style>
     </section>
   );
 };

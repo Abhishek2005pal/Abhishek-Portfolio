@@ -93,7 +93,7 @@ export interface EducationItem {
   id: number;           // Unique identifier for each education level
   level: string;        // "Class 10th", "Class 12th", "Bachelor's Degree"
   board: string;        // "CBSE Board", "PCM Stream", "IIIT Kalyani"
-  percentage: string;   // "91%", "90.4%", "Pursuing"
+  percentage: string;   // Academic result or completion status
   year: string;         // "2020", "2022", "2022-2026"
   phase: string;        // "Foundation Years", "Specialization Phase", etc.
   description: string;  // Detailed description of achievements

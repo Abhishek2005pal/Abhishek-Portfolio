@@ -144,51 +144,36 @@ export const AboutSection = () => {
   };
 
   return (
-    <section id="about" className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-black p-8">
-      {/* Animated Background Elements */}
-      <div className="absolute inset-0">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-blue-600/10 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-cyan-600/5 rounded-full blur-3xl animate-pulse delay-500"></div>
-      </div>
+    <section id="about" className="ambient-background relative min-h-screen overflow-hidden bg-slate-950 px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
 
-      {/* Grid Pattern Overlay */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute inset-0" style={{
-          backgroundImage: `radial-gradient(circle at 1px 1px, rgba(255,255,255,0.3) 1px, transparent 0)`,
-          backgroundSize: '50px 50px'
-        }}></div>
-      </div>
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-7xl">
         <motion.div
           ref={ref}
           variants={containerVariants}
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
-          className="text-center mb-16"
+          className="mb-8 text-center sm:mb-10"
         >
           <motion.h2 
             variants={itemVariants}
             transition={itemTransition}
-            className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6"
+            className="mb-3 text-4xl font-bold text-white sm:text-5xl"
           >
             About{' '}
-            <span className="bg-gradient-to-r from-blue-400 via-purple-500 to-cyan-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-cyan-300 to-sky-400 bg-clip-text text-transparent">
               Me
             </span>
           </motion.h2>
           <motion.p 
             variants={itemVariants}
             transition={itemTransition}
-            className="text-xl text-gray-300 max-w-4xl mx-auto leading-relaxed"
+            className="mx-auto max-w-3xl text-base leading-relaxed text-gray-300 sm:text-lg"
           >
-            Discover my journey in technology, from competitive programming to building 
-            innovative solutions that make a difference
+            A Computer Science graduate creating intuitive digital products through thoughtful full-stack engineering.
           </motion.p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+        <div className="grid items-center gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
           {/* Profile Image */}
           <motion.div
             variants={itemVariants}
@@ -197,18 +182,18 @@ export const AboutSection = () => {
             animate={inView ? "visible" : "hidden"}
             className="relative"
           >
-            <div className="relative mx-auto w-80 h-[30rem] lg:w-96 lg:h-[36rem]">
-              {/* Refined Background Frame */}
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-500/30 via-purple-500/30 to-cyan-500/30 rounded-3xl p-1" />
-              <div className="absolute inset-1 bg-gradient-to-r from-cyan-400/20 via-blue-500/20 to-purple-600/20 rounded-3xl p-1" />
+            <div className="relative mx-auto h-[26rem] w-72 sm:h-[30rem] sm:w-80 lg:h-[30rem] lg:w-80">
+              <div className="absolute -inset-3 rotate-2 rounded-[2rem] border border-cyan-300/25 bg-gradient-to-br from-cyan-300/10 to-sky-500/5 shadow-2xl shadow-cyan-950/30" />
+              <div className="absolute -inset-1 -rotate-1 rounded-[1.8rem] border border-white/10" />
               
               {/* Profile Image */}
-              <div className="absolute inset-2 rounded-2xl overflow-hidden border-2 border-white/20 backdrop-blur-sm">
+              <div className="absolute inset-2 overflow-hidden rounded-[1.55rem] border border-white/10 bg-slate-900 shadow-xl">
                 <Image
                   src={personalInfo.profileImage}
-                  alt="Profile"
+                  alt={`Portrait of ${personalInfo.name}`}
                   fill
-                  className="object-cover rounded-2xl"
+                  sizes="(max-width: 1024px) 80vw, 384px"
+                  className="rounded-[1.55rem] object-cover object-[center_20%] transition-transform duration-700 hover:scale-[1.03]"
                 />
               </div>
 
@@ -306,43 +291,46 @@ export const AboutSection = () => {
             variants={containerVariants}
             initial="hidden"
             animate={inView ? "visible" : "hidden"}
-            className="space-y-8"
+            className="space-y-4"
           >
             <motion.div variants={itemVariants} transition={itemTransition}>
-              <h3 className="text-3xl lg:text-4xl font-bold text-white mb-6">
+              <h3 className="mb-3 text-2xl font-bold text-white sm:text-3xl">
                 Hello! I&apos;m{' '}
                 <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
                   {personalInfo.name.split(' ')[0]}
                 </span>
               </h3>
-              <p className="text-gray-300 leading-relaxed text-lg">
-                {personalInfo.bio}
+              <p className="max-w-2xl text-sm leading-6 text-slate-300 sm:text-base">
+                I&apos;m a Software Developer and 2026 Computer Science and Engineering graduate from IIIT Kalyani, with hands-on experience at Editorji Technologies (RPSG Group) and Mensa Brands. My work spans full-stack development, REST APIs, and databases. I enjoy solving real-world problems with clean code and thoughtful engineering, and I&apos;m seeking Software Engineer opportunities where I can contribute and grow.
               </p>
             </motion.div>
 
             {/* Education */}
-            <motion.div variants={itemVariants} transition={itemTransition} className="flex items-start space-x-4 p-6 bg-gray-800/50 rounded-2xl backdrop-blur-sm border border-gray-700/50">
-              <div className="flex-shrink-0 w-14 h-14 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-xl flex items-center justify-center shadow-lg">
-                <FaGraduationCap className="w-7 h-7 text-white" />
+            <motion.div variants={itemVariants} transition={itemTransition} className="flex items-center gap-3 rounded-2xl border border-cyan-300/15 bg-slate-900/80 p-4 shadow-lg shadow-black/10">
+              <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl border border-cyan-300/15 bg-cyan-300/10">
+                <FaGraduationCap className="h-5 w-5 text-cyan-300" />
               </div>
-              <div>
-                <h4 className="text-xl font-semibold text-white mb-2">Education</h4>
-                <p className="text-blue-300 font-medium">{personalInfo.education}</p>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <h4 className="font-semibold text-white">Education</h4>
+                  <span className="rounded-full border border-emerald-300/20 bg-emerald-300/10 px-2.5 py-1 text-xs font-medium text-emerald-200">Graduated 2026</span>
+                </div>
+                <p className="mt-1 text-sm font-medium leading-relaxed text-slate-300">{personalInfo.education}</p>
               </div>
             </motion.div>
 
             {/* Interests & Skills */}
-            <motion.div variants={itemVariants} transition={itemTransition} className="flex items-start space-x-4 p-6 bg-gray-800/50 rounded-2xl backdrop-blur-sm border border-gray-700/50">
-              <div className="flex-shrink-0 w-14 h-14 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl flex items-center justify-center shadow-lg">
-                <FaHeart className="w-7 h-7 text-white" />
+            <motion.div variants={itemVariants} transition={itemTransition} className="flex items-start gap-3 rounded-2xl border border-slate-700/70 bg-slate-900/80 p-4">
+              <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl border border-fuchsia-300/15 bg-fuchsia-400/10">
+                <FaHeart className="h-5 w-5 text-fuchsia-300" />
               </div>
               <div>
-                <h4 className="text-xl font-semibold text-white mb-3">Interests</h4>
-                <div className="flex flex-wrap gap-3 mt-3">
+                <h4 className="mb-2 font-semibold text-white">Interests</h4>
+                <div className="flex flex-wrap gap-2">
                   {personalInfo.interests.map((interest, index) => (
                     <span
                       key={index}
-                      className="px-4 py-2 bg-gradient-to-r from-gray-700 to-gray-600 text-white rounded-full text-sm font-medium border border-gray-600/50 hover:from-blue-600 hover:to-purple-600 transition-all duration-300 shadow-lg"
+                      className="rounded-full border border-white/10 bg-white/[0.06] px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-cyan-300/20 hover:bg-cyan-300/10"
                     >
                       {interest}
                     </span>
@@ -352,33 +340,18 @@ export const AboutSection = () => {
             </motion.div>
 
             {/* Enhanced Stats with Global Vote Display */}
-            <motion.div variants={itemVariants} transition={itemTransition} className="grid grid-cols-3 gap-6 pt-4">
-              <div className="text-center p-6 bg-gradient-to-br from-blue-600/20 to-cyan-600/20 rounded-2xl backdrop-blur-sm border border-blue-500/20">
-                <div className="text-4xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent mb-2">10+</div>
-                <div className="text-sm text-gray-300 font-medium">Projects</div>
+            <motion.div variants={itemVariants} transition={itemTransition} className="grid grid-cols-3 gap-3 pt-1">
+              <div className="rounded-2xl border border-cyan-300/10 bg-cyan-400/[0.06] p-3 text-center sm:p-4">
+                <div className="mb-1 text-3xl font-bold text-cyan-300">10+</div>
+                <div className="text-xs font-medium text-slate-300 sm:text-sm">Projects</div>
               </div>
-              <div className="text-center p-6 bg-gradient-to-br from-purple-600/20 to-pink-600/20 rounded-2xl backdrop-blur-sm border border-purple-500/20">
-                <div className="text-4xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent mb-2">1+</div>
-                <div className="text-sm text-gray-300 font-medium">Years Experience</div>
+              <div className="rounded-2xl border border-sky-300/10 bg-sky-400/[0.06] p-3 text-center sm:p-4">
+                <div className="mb-1 text-3xl font-bold text-sky-300">2</div>
+                <div className="text-xs font-medium text-slate-300 sm:text-sm">Internships</div>
               </div>
-              <div className="text-center p-6 bg-gradient-to-br from-green-600/20 to-teal-600/20 rounded-2xl backdrop-blur-sm border border-green-500/20">
-                <div className="text-4xl font-bold bg-gradient-to-r from-green-400 to-teal-400 bg-clip-text text-transparent mb-2">500+</div>
-                <div className="text-sm text-gray-300 font-medium">Problems Solved</div>
-              </div>
-            </motion.div>
-
-            {/* Global Engagement Stats */}
-            <motion.div variants={itemVariants} transition={itemTransition} className="p-6 bg-gradient-to-br from-slate-800/50 to-slate-700/50 rounded-2xl backdrop-blur-sm border border-slate-600/50">
-              <h4 className="text-lg font-semibold text-white mb-3">Portfolio Engagement</h4>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-2">
-                  <FaHeart className="text-red-400" />
-                  <span className="text-gray-300">{counters.love} Loves</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <FaThumbsUp className="text-yellow-400" />
-                  <span className="text-gray-300">{counters.thumbsUp} Likes</span>
-                </div>
+              <div className="rounded-2xl border border-emerald-300/10 bg-emerald-400/[0.06] p-3 text-center sm:p-4">
+                <div className="mb-1 text-3xl font-bold text-emerald-300">500+</div>
+                <div className="text-xs font-medium text-slate-300 sm:text-sm">Problems Solved</div>
               </div>
             </motion.div>
           </motion.div>

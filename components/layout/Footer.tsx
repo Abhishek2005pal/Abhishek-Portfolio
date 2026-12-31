@@ -1,7 +1,17 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ArrowUp, Github, Heart, Instagram, Linkedin, Mail, Twitter } from 'lucide-react';
+import {
+  ArrowUp,
+  Github,
+  Heart,
+  Instagram,
+  Linkedin,
+  Mail,
+  MapPin,
+  Phone,
+  Twitter,
+} from 'lucide-react';
 import { navItems, personalInfo, socialLinks } from '../../data/constants';
 
 export const Footer = () => {
@@ -12,167 +22,133 @@ export const Footer = () => {
   };
 
   const handleNavClick = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  // Function to get the appropriate Lucide icon for each social platform
   const getSocialIcon = (socialName: string) => {
     switch (socialName.toLowerCase()) {
       case 'instagram':
-        return <Instagram size={18} />;
+        return <Instagram size={18} aria-hidden="true" />;
       case 'linkedin':
-        return <Linkedin size={18} />;
+        return <Linkedin size={18} aria-hidden="true" />;
       case 'twitter':
-        return <Twitter size={18} />;
+        return <Twitter size={18} aria-hidden="true" />;
       case 'github':
-        return <Github size={18} />;
+        return <Github size={18} aria-hidden="true" />;
       case 'email':
       case 'gmail':
-        return <Mail size={18} />;
+        return <Mail size={18} aria-hidden="true" />;
       default:
-        return <Mail size={18} />;
+        return <Mail size={18} aria-hidden="true" />;
     }
   };
 
   return (
-    <footer className="bg-gray-900 dark:bg-black text-white relative overflow-hidden">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary-500 to-purple-600" />
-        <div className="absolute inset-0" style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-        }} />
-      </div>
+    <footer className="ambient-background relative overflow-hidden border-t border-slate-800/80 bg-slate-950 text-white">
+      <div className="relative z-10 mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-14 lg:px-10">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.8fr_1fr] lg:gap-16">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            viewport={{ once: true }}
+          >
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
+              Software Developer
+            </p>
+            <h2 className="text-2xl font-bold tracking-tight text-white">
+              {personalInfo.name}
+            </h2>
+            <p className="mt-3 max-w-md text-sm leading-6 text-slate-400">
+              Building scalable, thoughtful applications and always open to meaningful collaboration.
+            </p>
 
-      <div className="relative z-10">
-        {/* Main Footer Content */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {/* Brand Section */}
-            <div className="lg:col-span-2">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-                viewport={{ once: true }}
-              >
-                <h3 className="text-2xl font-bold mb-4">
-                  {personalInfo.name.split(' ').map((name, index) => (
-                    <span key={index} className={index === 0 ? 'text-primary-400' : ''}>
-                      {name}
-                      {index === 0 && ' '}
-                    </span>
-                  ))}
-                </h3>
-                <p className="text-gray-300 mb-6 max-w-md leading-relaxed">
-                  {personalInfo.tagline}. Always excited to work on new projects and collaborate with amazing people.
-                </p>
-                
-                {/* Social Links */}
-                <div className="flex space-x-4">
-                  {socialLinks.map((social, index) => (
-                    <motion.a
-                      key={index}
-                      href={social.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      whileHover={{ scale: 1.2, rotate: 5 }}
-                      whileTap={{ scale: 0.9 }}
-                      className="w-10 h-10 bg-gray-800 hover:bg-gray-700 rounded-lg flex items-center justify-center transition-colors duration-300"
-                      style={{ '--hover-color': social.color } as React.CSSProperties}
-                    >
-                      {getSocialIcon(social.name)}
-                    </motion.a>
-                  ))}
-                </div>
-              </motion.div>
+            <div className="mt-6 flex flex-wrap gap-3">
+              {socialLinks.map((social) => (
+                <motion.a
+                  key={social.name}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Visit ${social.name} profile`}
+                  whileHover={{ y: -3 }}
+                  whileTap={{ scale: 0.96 }}
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-700 bg-slate-900 text-slate-400 transition-colors hover:border-cyan-300/30 hover:bg-cyan-300/10 hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+                >
+                  {getSocialIcon(social.name)}
+                </motion.a>
+              ))}
             </div>
+          </motion.div>
 
-            {/* Quick Links */}
-            <div>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.1 }}
-                viewport={{ once: true }}
-              >
-                <h4 className="text-lg font-semibold mb-4">Quick Links</h4>
-                <ul className="space-y-2">
-                  {navItems.map((item, index) => (
-                    <li key={index}>
-                      <button
-                        onClick={() => handleNavClick(item.href)}
-                        className="text-gray-300 hover:text-primary-400 transition-colors duration-300 text-sm"
-                      >
-                        {item.name}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            </div>
+          <motion.nav
+            aria-label="Footer navigation"
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.08 }}
+            viewport={{ once: true }}
+          >
+            <h3 className="mb-4 text-sm font-semibold text-white">Explore</h3>
+            <ul className="grid grid-cols-2 gap-x-5 gap-y-3">
+              {navItems.map((item) => (
+                <li key={item.href}>
+                  <button
+                    onClick={() => handleNavClick(item.href)}
+                    className="text-left text-sm text-slate-400 transition-colors hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+                  >
+                    {item.name}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </motion.nav>
 
-            {/* Contact Info */}
-            <div>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                viewport={{ once: true }}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.16 }}
+            viewport={{ once: true }}
+          >
+            <h3 className="mb-4 text-sm font-semibold text-white">Let&apos;s connect</h3>
+            <div className="space-y-3 text-sm">
+              <a
+                href={`mailto:${personalInfo.email}`}
+                className="flex items-center gap-3 text-slate-400 transition-colors hover:text-cyan-200"
               >
-                <h4 className="text-lg font-semibold mb-4">Get in Touch</h4>
-                <div className="space-y-2 text-sm text-gray-300">
-                  <p>{personalInfo.email}</p>
-                  <p>{personalInfo.phone}</p>
-                  <p>{personalInfo.location}</p>
-                </div>
-                
-                {/* Theme Toggle
-                <div className="mt-4">
-                  <span className="text-sm text-gray-400 block mb-2">Theme</span>
-                  <ThemeToggle />
-                </div> */}
-              </motion.div>
+                <Mail aria-hidden="true" className="h-4 w-4 flex-shrink-0 text-cyan-300" />
+                <span className="break-all">{personalInfo.email}</span>
+              </a>
+              <a
+                href={`tel:${personalInfo.phone}`}
+                className="flex items-center gap-3 text-slate-400 transition-colors hover:text-cyan-200"
+              >
+                <Phone aria-hidden="true" className="h-4 w-4 flex-shrink-0 text-cyan-300" />
+                <span>{personalInfo.phone}</span>
+              </a>
+              <p className="flex items-center gap-3 text-slate-400">
+                <MapPin aria-hidden="true" className="h-4 w-4 flex-shrink-0 text-cyan-300" />
+                <span>{personalInfo.location}</span>
+              </p>
             </div>
-          </div>
+          </motion.div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="border-t border-gray-800">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-            <div className="flex flex-col md:flex-row justify-between items-center">
-              <motion.p
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                transition={{ duration: 0.6 }}
-                viewport={{ once: true }}
-                className="text-gray-400 text-sm flex items-center"
-              >
-                © {currentYear} {personalInfo.name}. Made with 
-                <Heart className="text-red-500 mx-1 animate-pulse" size={16} fill="currentColor" /> 
-                and lots of ☕
-              </motion.p>
-              
-              <motion.div
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                transition={{ duration: 0.6, delay: 0.1 }}
-                viewport={{ once: true }}
-                className="flex items-center space-x-4 mt-4 md:mt-0"
-              >
-                <span className="text-gray-400 text-sm">Built with Next.js & Tailwind CSS</span>
-                <button
-                  onClick={scrollToTop}
-                  className="w-10 h-10 bg-primary-600 hover:bg-primary-700 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110 group"
-                  aria-label="Scroll to top"
-                >
-                  <ArrowUp size={16} className="group-hover:animate-bounce" />
-                </button>
-              </motion.div>
-            </div>
+        <div className="mt-10 flex flex-col gap-4 border-t border-slate-800 pt-5 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+          <p className="flex items-center gap-1.5">
+            © {currentYear} {personalInfo.name}
+            <span aria-hidden="true">·</span>
+            Made with <Heart aria-hidden="true" className="h-3.5 w-3.5 fill-rose-400 text-rose-400" />
+          </p>
+          <div className="flex items-center justify-between gap-4 sm:justify-end">
+            <span>Built with Next.js</span>
+            <button
+              onClick={scrollToTop}
+              className="inline-flex items-center gap-2 rounded-full border border-slate-700 px-3 py-2 text-slate-300 transition-colors hover:border-cyan-300/30 hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+              aria-label="Scroll to top"
+            >
+              Back to top
+              <ArrowUp aria-hidden="true" className="h-4 w-4" />
+            </button>
           </div>
         </div>
       </div>

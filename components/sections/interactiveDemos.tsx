@@ -239,7 +239,7 @@ const InteractiveDemos = () => {
   );
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-black py-16 px-4">
+    <div className="ambient-background min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-black px-4 py-16">
       <div className="container mx-auto">
         {/* Title */}
         <div className="mb-14 text-center">

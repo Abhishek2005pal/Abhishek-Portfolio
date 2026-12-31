@@ -48,7 +48,7 @@ export const ProjectsSection = () => {
   };
 
   return (
-    <section id="projects" className="min-h-screen bg-white dark:bg-gray-950 py-20">
+    <section id="projects" className="ambient-background min-h-screen bg-white py-20 dark:bg-gray-950">
       <div className="max-w-7xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}

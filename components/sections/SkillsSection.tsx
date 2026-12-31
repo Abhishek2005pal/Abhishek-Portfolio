@@ -17,7 +17,8 @@ import {
   Settings,
   Terminal,
   Wrench,
-  Zap
+  Zap,
+  Coffee,
 } from 'lucide-react';
 import { useInView } from 'react-intersection-observer';
 import { skills } from '../../data/constants';
@@ -106,6 +107,7 @@ export const SkillsSection = () => {
     if (name.includes('c++') || name.includes('cpp')) return Terminal;
     if (name.includes('c') && !name.includes('css') && !name.includes('c++')) return FileCode;
     if (name.includes('python')) return Terminal;
+    if (name.includes('java')) return Coffee;
     if (name.includes('javascript') || name.includes('js')) return FileCode;
     if (name.includes('typescript') || name.includes('ts')) return Code2;
     if (name.includes('dsa') || name.includes('algorithm')) return Cpu;
@@ -141,14 +143,8 @@ export const SkillsSection = () => {
     return Settings; // Default fallback
   };
 
-  const getSkillLevel = (level: number) => {
-    if (level >= 80) return { text: 'Expert', color: 'text-green-600 dark:text-green-400' };
-    if (level >= 60) return { text: 'Intermediate', color: 'text-yellow-600 dark:text-yellow-400' };
-    return { text: 'Beginner', color: 'text-gray-600 dark:text-gray-400' };
-  };
-
   return (
-    <section id="skills" className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-black py-20">
+    <section id="skills" className="ambient-background min-h-screen bg-slate-950 py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
@@ -158,10 +154,10 @@ export const SkillsSection = () => {
           className="text-center mb-16"
         >
           <h2 className="text-4xl sm:text-5xl font-bold text-white mb-4">
-            Skills & <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">Expertise</span>
+            Skills & <span className="bg-gradient-to-r from-cyan-300 to-sky-400 bg-clip-text text-transparent">Tools</span>
           </h2>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            Technologies and tools I use to craft exceptional digital experiences
+            A selection of the languages, frameworks, and tools I use in my projects.
           </p>
         </motion.div>
 
@@ -202,57 +198,24 @@ export const SkillsSection = () => {
 
                 {/* Skills Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-                  {categorySkills.map((skill, index) => {
+                  {categorySkills.map((skill) => {
                     const SkillIcon = getSkillIcon(skill.name, category);
-                    const skillLevel = getSkillLevel(skill.level);
-                    
                     return (
                       <motion.div
                         key={skill.name}
                         variants={itemVariants}
                         transition={itemTransition}
-                        whileHover={{ scale: 1.02, y: -2 }}
-                        className="group bg-white/60 dark:bg-gray-900/60 backdrop-blur-sm rounded-xl p-6 border border-white/20 hover:border-white/30 transition-all duration-300 shadow-lg hover:shadow-xl"
+                        whileHover={{ y: -2 }}
+                        className="group flex items-center gap-4 rounded-xl border border-white/10 bg-slate-950/60 p-5 transition-colors hover:border-cyan-300/30 hover:bg-slate-900"
                       >
-                        {/* Skill Header */}
-                        <div className="flex items-center justify-between mb-4">
-                          <div className="flex items-center space-x-3">
-                            <div className={`p-2 rounded-lg bg-gradient-to-r ${config.gradient} group-hover:scale-110 transition-transform`}>
-                              <SkillIcon className="w-5 h-5 text-white" />
-                            </div>
-                            <div>
-                              <h4 className="font-semibold text-gray-900 dark:text-white">
-                                {skill.name}
-                              </h4>
-                              <span className={`text-sm font-medium ${skillLevel.color}`}>
-                                {skillLevel.text}
-                              </span>
-                            </div>
-                          </div>
-                          <div className="text-right">
-                            <span className={`text-2xl font-bold bg-gradient-to-r ${config.gradient} bg-clip-text text-transparent`}>
-                              {skill.level}%
-                            </span>
-                          </div>
+                        <div className={`rounded-lg bg-gradient-to-r ${config.gradient} p-2.5 transition-transform group-hover:scale-105`}>
+                          <SkillIcon className="h-5 w-5 text-white" />
                         </div>
-
-                        {/* Progress Bar */}
-                        <div className="relative">
-                          <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
-                            <motion.div
-                              className={`h-full bg-gradient-to-r ${config.gradient} rounded-full relative shadow-sm`}
-                              initial={{ width: 0 }}
-                              animate={inView ? { width: `${skill.level}%` } : { width: 0 }}
-                              transition={{ 
-                                duration: 1.5, 
-                                delay: index * 0.1,
-                                ease: [0.25, 0.46, 0.45, 0.94] as const
-                              }}
-                            >
-                              {/* Animated shine effect */}
-                              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -skew-x-12 animate-pulse" />
-                            </motion.div>
-                          </div>
+                        <div>
+                          <h4 className="font-semibold text-white">
+                            {skill.name}
+                          </h4>
+                          <p className="mt-1 text-sm text-slate-400">{config.title}</p>
                         </div>
                       </motion.div>
                     );
@@ -309,9 +272,9 @@ export const SkillsSection = () => {
             className="text-center p-6 bg-white/10 backdrop-blur-sm rounded-2xl border border-white/20 hover:bg-white/15 transition-all"
           >
             <div className="text-3xl font-bold bg-gradient-to-r from-orange-400 to-red-400 bg-clip-text text-transparent mb-2">
-              {Math.round(skills.reduce((acc, skill) => acc + skill.level, 0) / skills.length)}%
+              {skills.length}
             </div>
-            <div className="text-sm text-gray-300 font-medium">Average Proficiency</div>
+            <div className="text-sm text-gray-300 font-medium">Listed Skills</div>
           </motion.div>
         </motion.div>
       </div>

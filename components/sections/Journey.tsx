@@ -2,7 +2,10 @@
 
 import { educationJourney } from '@/data/constants';
 import { motion } from 'framer-motion';
+import { Award, BookOpen, GraduationCap, MapPin } from 'lucide-react';
 import { useInView } from 'react-intersection-observer';
+
+const journeyIcons = [BookOpen, Award, GraduationCap];
 
 const JourneyPage = () => {
   const [ref, inView] = useInView({
@@ -10,216 +13,125 @@ const JourneyPage = () => {
     threshold: 0.1,
   });
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { 
-      opacity: 0, 
-      y: 30 
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.5
-      }
-    },
-  };
-
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900" id="journey">
-      {/* Education Timeline Section */}
-      <section className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-black py-20">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section
+      id="journey"
+      className="ambient-background relative overflow-hidden bg-slate-950 py-24 sm:py-28"
+    >
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(8,145,178,0.12),transparent_55%)]" />
+
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <motion.header
+          initial={{ opacity: 0, y: 20 }}
+          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.55 }}
+          className="mb-16 text-center"
+        >
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-cyan-300">
+            Education
+          </p>
+          <h2 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
+            My <span className="text-cyan-300">Journey</span>
+          </h2>
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-400 sm:text-lg">
+            The milestones that shaped my foundation in computer science and software engineering.
+          </p>
+        </motion.header>
+
+        <div ref={ref} className="relative">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-4xl sm:text-5xl font-bold text-white mb-4">
-              My <span className="text-blue-400">Journey</span>
-            </h2>
-            <p className="text-xl text-gray-300 max-w-2xl mx-auto">
-              Building expertise through consistent academic excellence
-            </p>
-          </motion.div>
+            aria-hidden="true"
+            initial={{ scaleY: 0 }}
+            animate={{ scaleY: inView ? 1 : 0 }}
+            transition={{ duration: 1.1, ease: 'easeOut' }}
+            className="absolute bottom-6 left-5 top-6 w-px origin-top bg-gradient-to-b from-cyan-300 via-sky-400 to-emerald-300 md:left-1/2"
+          />
 
-          <motion.div
-            ref={ref}
-            variants={containerVariants}
-            initial="hidden"
-            animate={inView ? "visible" : "hidden"}
-            className="relative max-w-4xl mx-auto"
-          >
-            {/* Timeline Line */}
-            <div className="absolute left-6 md:left-1/2 transform md:-translate-x-1/2 h-full w-0.5 bg-gradient-to-b from-blue-500 via-purple-500 to-green-500 opacity-60" />
+          <div className="space-y-7 md:space-y-10">
+            {educationJourney.map((item, index) => {
+              const JourneyIcon = journeyIcons[index] ?? GraduationCap;
+              const isGraduated = item.percentage === 'Graduated';
 
-            {educationJourney.map((item, index) => (
-              <motion.div
-                key={item.id}
-                variants={itemVariants}
-                className={`relative flex items-center justify-center mb-12`}
-              >
-                {/* Timeline Dot */}
-                <div className="absolute left-6 md:left-1/2 transform md:-translate-x-1/2 -translate-y-2 z-20">
-                  <div 
-                    className="w-12 h-12 rounded-full flex items-center justify-center shadow-lg border-4 border-slate-900"
-                    style={{ backgroundColor: item.color }}
-                  >
-                    <div className="text-lg text-white">
-                      {item.level === 'Class 10th' ? '📚' :
-                       item.level === 'Class 12th' ? '🔬' :
-                       '🎓'}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Content Card - Fixed Width for Symmetry */}
-                <div className={`w-full max-w-md mx-auto ml-20 md:ml-0 ${
-                  index % 2 === 0 ? 'md:mr-auto md:pr-8' : 'md:ml-auto md:pl-8'
-                }`}>
+              return (
+                <div
+                  key={item.id}
+                  className="relative grid grid-cols-[2.5rem_minmax(0,1fr)] items-start gap-4 md:grid-cols-[minmax(0,1fr)_3.5rem_minmax(0,1fr)] md:gap-5"
+                >
                   <motion.div
-                    whileHover={{ scale: 1.02, y: -2 }}
-                    className="bg-white/10 backdrop-blur-sm border border-white/20 p-6 rounded-xl shadow-xl hover:bg-white/15 transition-all duration-300 h-80 flex flex-col"
+                    initial={{ opacity: 0, scale: 0.7 }}
+                    animate={inView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.7 }}
+                    transition={{ duration: 0.45, delay: 0.25 + index * 0.18 }}
+                    className="z-10 col-start-1 mt-5 flex h-10 w-10 items-center justify-center rounded-full border border-cyan-200/30 bg-slate-900 text-cyan-200 shadow-lg shadow-cyan-950/50 md:col-start-2 md:row-start-1 md:mx-auto"
                   >
-                    {/* Header */}
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="flex items-center space-x-3">
-                        <span className="text-xl font-bold text-white">
+                    <JourneyIcon aria-hidden="true" className="h-5 w-5" />
+                  </motion.div>
+
+                  <motion.article
+                    initial={{ opacity: 0, y: 24 }}
+                    animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+                    transition={{ duration: 0.55, delay: 0.2 + index * 0.18 }}
+                    whileHover={{ y: -4 }}
+                    className={`col-start-2 rounded-2xl border border-white/10 bg-slate-900/80 p-5 shadow-xl shadow-black/10 transition-colors hover:border-cyan-300/25 hover:bg-slate-900 sm:p-7 md:row-start-1 ${
+                      index % 2 === 0 ? 'md:col-start-1' : 'md:col-start-3'
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                      <div>
+                        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-cyan-300">
+                          {item.phase}
+                        </p>
+                        <h3 className="mt-2 text-xl font-bold text-white sm:text-2xl">
                           {item.level}
-                        </span>
-                        <span 
-                          className="px-2 py-1 rounded-md text-xs font-medium text-white"
-                          style={{ backgroundColor: item.color }}
-                        >
+                        </h3>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm font-medium text-slate-300">
                           {item.year}
                         </span>
-                      </div>
-                      <div className="text-right">
-                        <div className="text-xl font-bold" style={{ color: item.color }}>
+                        <span
+                          className={`rounded-full px-3 py-1 text-sm font-semibold ${
+                            isGraduated
+                              ? 'border border-emerald-300/20 bg-emerald-300/10 text-emerald-200'
+                              : 'border border-cyan-300/20 bg-cyan-300/10 text-cyan-200'
+                          }`}
+                        >
                           {item.percentage}
-                        </div>
+                        </span>
                       </div>
                     </div>
 
-                    {/* Institution */}
-                    <div className="mb-3 flex-shrink-0">
-                      <h4 className="text-base font-semibold mb-1" style={{ color: item.color }}>
-                        {item.board}
-                      </h4>
-                      <p className="text-gray-300 text-xs">
-                        📍 {item.institution}, {item.location}
-                      </p>
-                    </div>
-
-                    {/* Description */}
-                    <p className="text-gray-300 text-xs leading-relaxed mb-4 flex-grow">
-                      {item.description.length > 120 ? item.description.substring(0, 120) + '...' : item.description}
+                    <h4 className="mt-5 font-semibold text-slate-100">{item.board}</h4>
+                    <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-400">
+                      <MapPin aria-hidden="true" className="h-4 w-4 flex-shrink-0 text-cyan-300" />
+                      {item.institution} · {item.location}
+                    </p>
+                    <p className="mt-4 text-sm leading-6 text-slate-300">
+                      {item.description}
                     </p>
 
-                    {/* Key Subjects - Compact */}
-                    <div className="mb-4 flex-shrink-0">
-                      <div className="flex flex-wrap gap-1">
-                        {item.subjects.slice(0, 3).map((subject, idx) => (
-                          <span
-                            key={idx}
-                            className="px-2 py-1 bg-white/10 text-gray-200 rounded text-xs font-medium"
-                          >
-                            {subject}
-                          </span>
-                        ))}
-                        {item.subjects.length > 3 && (
-                          <span className="px-2 py-1 bg-white/10 text-gray-200 rounded text-xs">
-                            +{item.subjects.length - 3}
-                          </span>
-                        )}
-                      </div>
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {item.subjects.slice(0, 4).map((subject) => (
+                        <span
+                          key={subject}
+                          className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-medium text-slate-300"
+                        >
+                          {subject}
+                        </span>
+                      ))}
+                      {item.subjects.length > 4 && (
+                        <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-slate-400">
+                          +{item.subjects.length - 4}
+                        </span>
+                      )}
                     </div>
-
-                    {/* Progress Bar */}
-                    <div className="flex items-center mt-auto">
-                      <div className="flex-1 h-2 bg-white/20 rounded-full overflow-hidden">
-                        <motion.div
-                          className="h-full rounded-full"
-                          style={{ backgroundColor: item.color }}
-                          initial={{ width: 0 }}
-                          animate={inView ? { 
-                            width: item.percentage === 'Pursuing' ? '75%' : 
-                                  item.percentage === '91%' ? '91%' : '90.4%' 
-                          } : { width: 0 }}
-                          transition={{ duration: 1.5, delay: index * 0.3 }}
-                        />
-                      </div>
-                      <span className="ml-3 text-xs font-medium text-gray-300">
-                        {item.percentage === 'Pursuing' ? 'In Progress' : 'Completed'}
-                      </span>
-                    </div>
-                  </motion.div>
+                  </motion.article>
                 </div>
-              </motion.div>
-            ))}
-          </motion.div>
-
-          {/* Compact Philosophy Section */}
-          <motion.div
-            variants={itemVariants}
-            initial="hidden"
-            animate={inView ? "visible" : "hidden"}
-            className="mt-16"
-          >
-            <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 max-w-4xl mx-auto">
-              <h3 className="text-2xl font-bold text-white mb-6 text-center">
-                Academic Philosophy
-              </h3>
-              
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <motion.div 
-                  whileHover={{ scale: 1.05 }}
-                  className="text-center p-4 bg-white/5 rounded-xl border border-white/10"
-                >
-                  <div className="text-2xl mb-3">📖</div>
-                  <h4 className="font-semibold text-white mb-2">Foundation First</h4>
-                  <p className="text-xs text-gray-300">
-                    Strong fundamentals in core subjects
-                  </p>
-                </motion.div>
-                
-                <motion.div 
-                  whileHover={{ scale: 1.05 }}
-                  className="text-center p-4 bg-white/5 rounded-xl border border-white/10"
-                >
-                  <div className="text-2xl mb-3">🎯</div>
-                  <h4 className="font-semibold text-white mb-2">Excellence</h4>
-                  <p className="text-xs text-gray-300">
-                    Maintaining 90%+ throughout journey
-                  </p>
-                </motion.div>
-                
-                <motion.div 
-                  whileHover={{ scale: 1.05 }}
-                  className="text-center p-4 bg-white/5 rounded-xl border border-white/10"
-                >
-                  <div className="text-2xl mb-3">🚀</div>
-                  <h4 className="font-semibold text-white mb-2">Growth</h4>
-                  <p className="text-xs text-gray-300">
-                    Continuous learning and improvement
-                  </p>
-                </motion.div>
-              </div>
-            </div>
-          </motion.div>
+              );
+            })}
+          </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 };
 

@@ -18,10 +18,6 @@ export const Header = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
-
   const handleNavClick = (href: string) => {
     setIsMenuOpen(false);
     // Smooth scroll to section
@@ -33,41 +29,37 @@ export const Header = () => {
 
   return (
     <header 
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl transition-all duration-300 ${
         isScrolled 
-          ? 'bg-white/80 dark:bg-gray-900/80 backdrop-blur-md shadow-lg' 
-          : 'bg-transparent'
+          ? 'border-white/10 bg-slate-950/90 shadow-lg shadow-black/10'
+          : 'border-white/[0.06] bg-slate-950/65'
       }`}
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex h-[4.5rem] items-center justify-between gap-4">
           {/* Logo */}
           <div className="flex-shrink-0">
             <Link 
               href="#hero" 
-              className="text-2xl font-bold text-gray-900 dark:text-white hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+              className="rounded-lg text-xl font-bold tracking-tight text-white transition-colors hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300 sm:text-2xl"
               onClick={(e) => {
                 e.preventDefault();
                 handleNavClick('#hero');
               }}
             >
-              {personalInfo.name.split(' ').map((name, index) => (
-                <span key={index} className={index === 0 ? 'text-primary-600 dark:text-primary-400' : ''}>
-                  {name}
-                  {index === 0 && ' '}
-                </span>
-              ))}
+              <span className="text-cyan-300">{personalInfo.name.split(' ')[0]}</span>
+              <span className="ml-1.5">{personalInfo.name.split(' ').slice(1).join(' ')}</span>
             </Link>
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:block">
-            <div className="ml-10 flex items-baseline space-x-4">
+          <div className="hidden lg:block">
+            <div className="flex items-center gap-1">
               {navItems.map((item) => (
                 <button
                   key={item.name}
                   onClick={() => handleNavClick(item.href)}
-                  className="text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 px-3 py-2 rounded-md text-sm font-medium transition-colors"
+                  className="whitespace-nowrap rounded-lg px-2.5 py-2 text-xs font-medium text-slate-300 transition-colors hover:bg-white/[0.06] hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 xl:px-3 xl:text-sm"
                 >
                   {item.name}
                 </button>
@@ -76,73 +68,75 @@ export const Header = () => {
           </div>
 
           {/* Social Links */}
-          <div className="hidden md:flex items-center space-x-4">
+          <div className="hidden items-center gap-2 xl:flex">
             <a
               href="https://github.com/Abhishek2005pal"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
+              className="rounded-lg p-2 text-slate-400 transition-colors hover:bg-white/[0.06] hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
               aria-label="GitHub"
             >
-              <FaGithub className="w-5 h-5" />
+              <FaGithub className="h-5 w-5" />
             </a>
             <a
               href="https://www.linkedin.com/in/abhishek-pal-79215b266/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-700 dark:text-gray-300 hover:text-blue-600 transition-colors"
+              className="rounded-lg p-2 text-slate-400 transition-colors hover:bg-white/[0.06] hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
               aria-label="LinkedIn"
             >
-              <FaLinkedin className="w-5 h-5" />
+              <FaLinkedin className="h-5 w-5" />
             </a>
           </div>
 
           {/* Mobile menu button */}
-          <div className="md:hidden">
+          <div className="lg:hidden">
             <button
-              onClick={toggleMenu}
-              className="inline-flex items-center justify-center p-2 rounded-md text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-700 transition-all"
-              aria-label="Toggle menu"
+              onClick={() => setIsMenuOpen((open) => !open)}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 transition-colors hover:border-cyan-300/25 hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+              aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-navigation"
             >
-              {isMenuOpen ? <FaTimes className="w-6 h-6" /> : <FaBars className="w-6 h-6" />}
+              {isMenuOpen ? <FaTimes className="h-5 w-5" /> : <FaBars className="h-5 w-5" />}
             </button>
           </div>
         </div>
 
         {/* Mobile Navigation */}
-        <div className={`md:hidden transition-all duration-300 ease-in-out ${
+        <div id="mobile-navigation" className={`lg:hidden transition-all duration-300 ease-in-out ${
           isMenuOpen 
-            ? 'max-h-96 opacity-100' 
-            : 'max-h-0 opacity-0 overflow-hidden'
+            ? 'max-h-[calc(100dvh-5rem)] overflow-y-auto opacity-100' 
+            : 'max-h-0 overflow-hidden opacity-0'
         }`}>
-          <div className="px-2 pt-2 pb-3 space-y-1 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md rounded-lg mt-2">
+          <div className="mb-4 mt-2 rounded-2xl border border-white/10 bg-slate-900/95 p-2 shadow-2xl shadow-black/30 backdrop-blur-xl">
             {navItems.map((item) => (
               <button
                 key={item.name}
                 onClick={() => handleNavClick(item.href)}
-                className="text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 block px-3 py-2 rounded-md text-base font-medium w-full text-left transition-colors"
+                className="block w-full rounded-xl px-3 py-2.5 text-left text-sm font-medium text-slate-300 transition-colors hover:bg-white/[0.06] hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
               >
                 {item.name}
               </button>
             ))}
-            <div className="flex items-center space-x-4 px-3 py-2">
+            <div className="mt-2 flex items-center gap-2 border-t border-white/10 px-2 pt-3">
               <a
                 href="https://github.com/Abhishek2005pal"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
+                className="rounded-lg p-2 text-slate-400 transition-colors hover:bg-white/[0.06] hover:text-cyan-200"
                 aria-label="GitHub"
               >
-                <FaGithub className="w-5 h-5" />
+                <FaGithub className="h-5 w-5" />
               </a>
               <a
                 href="https://www.linkedin.com/in/abhishek-pal-79215b266/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-700 dark:text-gray-300 hover:text-blue-600 transition-colors"
+                className="rounded-lg p-2 text-slate-400 transition-colors hover:bg-white/[0.06] hover:text-cyan-200"
                 aria-label="LinkedIn"
               >
-                <FaLinkedin className="w-5 h-5" />
+                <FaLinkedin className="h-5 w-5" />
               </a>
             </div>
           </div>
